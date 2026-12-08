@@ -6,6 +6,11 @@ topics: ["Spanner","gcp"]
 published: true
 ---
 
+[Google Developer Experts Advent Calendar 2026](https://adventar.org/calendars/13174) 8日目です。
+今年は12月にしては妙に暖かく雨が降り続いてますね。
+
+## Tiered Storageとは？
+
 SpannerにはデータをHDDに移す [Tiered Storage](https://docs.cloud.google.com/spanner/docs/tiered-storage) があります。
 読み書きしなくなった古いデータをHDDに移して、ストレージコストを安くするために使います。
 HDDに移っても劇的に遅くなるわけではないので、たまに読み出されることがあるが多少遅くても構わないぐらいのデータであればHDDに移しても困ることは少ないです。
