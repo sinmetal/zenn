@@ -3,7 +3,7 @@ title: "Spanner Tiered Storage利用時に気を付けること"
 emoji: "🦁"
 type: "tech" # tech: 技術記事 / idea: アイデア
 topics: ["Spanner","gcp"]
-published: false
+published: true
 ---
 
 SpannerにはデータをHDDに移す [Tiered Storage](https://docs.cloud.google.com/spanner/docs/tiered-storage) があります。
