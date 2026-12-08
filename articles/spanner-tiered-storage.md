@@ -16,6 +16,14 @@ SpannerにはデータをHDDに移す [Tiered Storage](https://docs.cloud.google
 HDDに移っても劇的に遅くなるわけではないので、たまに読み出されることがあるが多少遅くても構わないぐらいのデータであればHDDに移しても困ることは少ないです。
 しかし、意図せずHDDにあるデータを読み込んでしまい遅くなってしまうケースがあるので、注意ポイントをまとめておきます。
 
+ポイントは以下の3つです。
+
+* Base TableはPK以外のColumnだけHDDに移そう！
+* UNIQUE INDEXはHDDに移すな！
+* Residual ConditionやTable Full Scanに気を付けろ！
+
+それでは詳しく見ていきましょう。
+
 ## 古いデータを意図せず読んでしまうケース
 
 ### Table全体をHDDに移した結果、INSERTが遅くなる
@@ -31,7 +39,7 @@ HDDに移るのは古いデータなので、INSERTが遅くなることは無�
 * `ON CONFLICT DO UPDATE`
 * `UNIQUE INDEX` (UNIQUEであるか存在チェックする必要があるから)
 
-#### PK以外のColumnを100日経ったらHDDに移す例
+#### PK以外のColumnだけHDDに移そう！
 
 Table全体をHDDに移すとPrimary Keyの存在チェックでHDDを読んでしまうため、Table自体はSSDのまま（デフォルトの `default` Locality Group、または明示的なSSD専用のLocality Group）にしておき、PK以外のColumnにだけTiered Storage用のLocality Groupを設定します。
 例えば、以下のような感じです。
@@ -55,6 +63,8 @@ CREATE TABLE Samples (
   ),
 ) PRIMARY KEY (SampleID);
 ```
+
+#### INDEXはUNIQUE INDEX以外のものだけHDDに移そう！
 
 INDEXはColumn単位とかないので、まるごといくしかないです。
 UNIQUE INDEXはHDDにするとINSERTが遅くなるので、使い所は限られます。
