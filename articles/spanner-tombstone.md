@@ -3,7 +3,7 @@ title: "Spannerで削除したRowを読んでSKIPすることで遅くなって�
 emoji: "🦁"
 type: "tech" # tech: 技術記事 / idea: アイデア
 topics: ["Spanner","gcp"]
-published: false
+published: true
 ---
 
 [Google Developer Experts Advent Calendar 2026](https://adventar.org/calendars/13174) 11日目です。
@@ -97,7 +97,7 @@ rows scanned:         100 rows
 deleted rows scanned: 1000000 rows
 ```
 
-特に `version_retention_period` を伸ばしている場合、起こりやすいです。
+特に `version_retention_period` を伸ばしている場合、Latency悪化が起こりやすいです。
 `version_retention_period` は [PITR](https://docs.cloud.google.com/spanner/docs/pitr) や [Exact staleness](https://docs.cloud.google.com/spanner/docs/timestamp-bounds) である時点でのデータを読み込むのに使います。
 defaultは1hなので、直近1hまでしか遡れませんが、7dayまで伸ばせます。
 PITRで遡れるのが1hというのは心許ないので、PITRのことを考えると伸ばすでしょう。
