@@ -6,8 +6,8 @@ topics: ["Spanner","gcp"]
 published: true
 ---
 
-[Google Developer Experts Advent Calendar 2026](https://adventar.org/calendars/13174) 11日目です。
-今年は12月にしては妙に暖かく雨が降り続いてますね。
+[Google Developer Experts Advent Calendar 2026](https://adventar.org/calendars/13174) 15日目です。
+12月中旬とは思えない謎の気候。解せぬ・・・。
 
 ## 概要
 
